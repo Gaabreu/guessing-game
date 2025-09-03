@@ -1,0 +1,29 @@
+<main>
+    <h1>Jogo de Adivinhação</h1>
+          <p>{{ gameService.message() }}</p>
+
+
+          <div>
+            @if (!gameService.isGameOver()) {
+                <input (keydown.enter)="submitGuess()" type="number" [(ngModel)]="guess" placeholder="Digite seu número" min="1" max="100">
+                <button (click)="submitGuess()">Adivinhar</button>
+            }
+          </div>
+          <!-- <div *ngIf="!gameService.isGameOver()">
+            <input type="number" [(ngModel)]="guess" placeholder="Digite seu número" min="1" max="100">
+            <button (click)="submitGuess()">Adivinhar</button>
+          </div> -->
+
+          <div>
+            @if (gameService.isGameOver()) {
+                <p class="final-message">{{ gameService.finalMessage() }}</p>
+                <button (click)="resetGame()">Jogar Novamente</button>
+            }
+          </div>
+          <!-- <div *ngIf="gameService.isGameOver()">
+            <p class="final-message">{{ gameService.finalMessage() }}</p>
+            <button (click)="resetGame()">Jogar Novamente</button>
+          </div> -->
+
+          <p class="attempts">Tentativas: {{ gameService.attempts() }}</p>
+</main>
